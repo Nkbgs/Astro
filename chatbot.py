@@ -2,28 +2,52 @@ import os
 from dotenv import load_dotenv
 from google import genai
 
-load_dotenv() 
+# Load environment variables
+load_dotenv()
 
+# Retrieve the Gemini API key 
 API_KEY = os.getenv("GEMINI_API")
 
-if not API_KEY:
-    raise ValueError("API key not found. Make sure WEATHER_API_KEY is set in your .env file.")
+prev_interaction_id = None
 
-client = genai.Client(api_key = API_KEY)
+# Stop the program immediately if the API key is missing to prevent auth errors later"
+if not API_KEY:
+    raise ValueError("API key not found. Make sure GEMINI_API_KEY is set in your .env file.")
+
+# Initialize the official Google GenAI client using the retrieved API key
+client = genai.Client(api_key=API_KEY)
 
 
 def get_response(user_message):
+    """
+    Sends a text message to the Gemini model and returns a structured dictionary
+    containing the status and either the model's reply or an error message.
+    """
+    global prev_interaction_id
+
     try:
+        # Call the Interactions API to generate a response using the lightweight Flash model
         interaction = client.interactions.create(
-            model = "gemini-3.5-flash-lite",
-            input = user_message
+            model="gemini-3.5-flash-lite",
+            input=user_message,
+            previous_interaction_id=prev_interaction_id
         )
-        return {"success" : True, 
-                "output" : interaction.output_text}
+        # Storing the interaction id to use for fututre interactions
+        prev_interaction_id = interaction.id
+
+        # Return a success flag along with the model's text output
+        return {
+            "success": True,
+            "output": interaction.output_text
+        }
 
     except Exception as e:
-        return {"success" : False, 
-                "output" : str(e)}
+        # Catch any API, network, or attribute errors and return them safely without crashing
+        return {
+            "success": False,
+            "output": str(e)
+        }
+
 
 def get_stream(user_message):
     stream = client.interactions.create(

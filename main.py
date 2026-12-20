@@ -1,29 +1,29 @@
 import chatbot
 
+
 def main():
-
+    
+    """Run the interactive command-line chat loop for Astro."""
     while True:
-
         user_message = input("You: ").strip()
 
-        # Exit code
+        # Exit condition
         if user_message.lower() in ("exit", "quit"):
             print("Astro: Goodbye\n")
             return
 
-        #Empty input
+        # Handle empty input
         if not user_message:
             print("Astro: Hey you didn't say anything that time\n")
             continue
 
-        #Generate response
         response = chatbot.get_response(user_message)
 
-        #Check if result is success
         if response["success"]:
-            print("Astro: ", response["output"], "\n")
+            print("Astro:", response["output"], "\n")
         else:
-            print("Astro: error ", response["output"], "\n")
+            print("Astro: error", response["output"], "\n")
+
 
 if __name__ == "__main__":
     main()
