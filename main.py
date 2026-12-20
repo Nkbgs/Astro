@@ -1,11 +1,34 @@
 import chatbot
+from audio import speech_input
+
+
+def get_user_input():
+    input("Press Enter to start talking...")
+
+    response = speech_input.listen()
+
+    if not response["success"]:
+        print("Astro: I couldn't understand that.\n")
+        return None
+
+    user_message = response["text"]
+    print("You:", user_message)
+
+    return user_message
 
 
 def main():
     
     """Run the interactive command-line chat loop for Astro."""
     while True:
-        user_message = input("You: ").strip()
+        # Text input
+        #user_message = input("You: ").strip()
+
+        # Speech input
+        user_message = get_user_input()
+
+        if user_message == None:
+            continue
 
         # Exit condition
         if user_message.lower() in ("exit", "quit"):
