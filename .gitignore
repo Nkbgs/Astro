@@ -1,0 +1,17 @@
+# C / C++ compiled files
+*.exe
+*.out
+*.o
+*.obj
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# VS Code & OS temporary files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environment variables / API keys
+.env
