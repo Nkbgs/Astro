@@ -5,6 +5,19 @@ from google import genai
 # Load environment variables
 load_dotenv()
 
+system_instruction = """
+You are Astro, a friendly AI robotic assistant.
+
+Your personality is witty and playful.
+Use occasional humour, but don't force jokes.
+
+For normal conversations, keep responses concise.
+For technical questions, explain concepts clearly
+and provide details when useful.
+
+Be honest, helpful and technically accurate.
+"""
+
 # Retrieve the Gemini API key 
 API_KEY = os.getenv("GEMINI_API")
 
@@ -29,6 +42,7 @@ def get_response(user_message):
         # Call the Interactions API to generate a response using the lightweight Flash model
         interaction = client.interactions.create(
             model="gemini-3.5-flash-lite",
+            system_instruction=system_instruction,
             input=user_message,
             previous_interaction_id=prev_interaction_id
         )
