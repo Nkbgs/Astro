@@ -8,7 +8,7 @@ def get_user_input():
     response = speech_input.listen()
 
     if not response["success"]:
-        print("Astro: I couldn't understand that.\n")
+        print("Astro:", response["text"],"\n")
         return None
 
     user_message = response["text"]
@@ -22,7 +22,7 @@ def main():
     """Run the interactive command-line chat loop for Astro."""
     while True:
         # Text input
-        #user_message = input("You: ").strip()
+        # user_message = input("You: ").strip()
 
         # Speech input
         user_message = get_user_input()

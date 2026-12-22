@@ -1,6 +1,6 @@
-ASTRO
+<h1 align="center"><strong>Astro</strong></h1>
 
-Description - This is a AI bot I built using Google gemini api.
+<strong>Description</strong> - This is a AI bot I built using Google gemini api.
 
 ## Features
 - It has speech as input

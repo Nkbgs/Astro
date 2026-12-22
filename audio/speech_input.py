@@ -6,20 +6,33 @@ microphone = sr.Microphone()
 def listen():
 
     with microphone as source:
-        audio = recognizer.listen(
-            source,
-            timeout=5,
-            phrase_time_limit=10
-        )
+        try:
+            recognizer.adjust_for_ambient_noise(source, duration=1)
 
-    try:
-        text = recognizer.recognize_google(audio)
+            audio = recognizer.listen(
+                        source,
+                        timeout=5,
+                        phrase_time_limit=10
+                    )
+            text = recognizer.recognize_google(audio)
 
-    except Exception as e:
-        return {
-            "success" : False,
-            "text" : str(e)
-        }
+        except sr.WaitTimeoutError:
+            return {
+                    "success" : False,
+                    "text" : "I didn't hear anything."
+                }
+        
+        except sr.UnknownValueError:
+            return {
+                "success" : False,
+                "text" : "Sorry, I couldn't understand that."
+            }
+
+        except sr.RequestError:
+            return {
+                "success" : False,
+                "text" : "I'm having trouble connecting to the speech service."
+            }
 
     return {
         "success" : True,
