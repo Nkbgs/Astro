@@ -1,5 +1,5 @@
 import chatbot
-from audio import speech_input
+from audio import speech_input, speech_output
 
 
 def get_user_input():
@@ -44,6 +44,7 @@ def main():
 
         if response["success"]:
             print("Astro:", response["output"], "\n")
+            speech_output.speak(response["output"])
         else:
             print("Astro: error", response["output"], "\n")
 
