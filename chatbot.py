@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 from google import genai
+import base64
 
 # Load environment variables
 load_dotenv()
@@ -31,19 +32,42 @@ if not API_KEY:
 client = genai.Client(api_key=API_KEY)
 
 
-def get_response(user_message):
+def get_response(user_message, image_bytes=None):
     """
-    Sends a text message to the Gemini model and returns a structured dictionary
-    containing the status and either the model's reply or an error message.
+        Sends a text message and optionally an image to Gemini.
+        Returns a dictionary containing the response status and output.
     """
     global prev_interaction_id
+
+    if image_bytes is None:
+        input_data = [
+            {
+                "type": "text",
+                "text": user_message
+            }
+        ]
+
+    else:
+        image_b64 = base64.b64encode(image_bytes).decode("utf-8")
+
+        input_data = [
+            {
+                "type": "text",
+                "text": user_message
+            },
+            {
+                "type": "image",
+                "data": image_b64,
+                "mime_type": "image/jpeg"
+            }
+        ]
 
     try:
         # Call the Interactions API to generate a response using the lightweight Flash model
         interaction = client.interactions.create(
             model="gemini-3.5-flash-lite",
             system_instruction=system_instruction,
-            input=user_message,
+            input=input_data,
             previous_interaction_id=prev_interaction_id
         )
         # Storing the interaction id to use for fututre interactions

@@ -1,8 +1,9 @@
 import chatbot
 from audio import speech_input, speech_output
+from vision import camera
 
 
-def get_user_input():
+def get_audio_input():
     input("Press Enter to start talking...")
 
     response = speech_input.listen()
@@ -16,6 +17,15 @@ def get_user_input():
 
     return user_message
 
+def get_image_input():
+    response = camera.capture_image()
+
+    if not response["success"]:
+        print("Astro:", response["output"])
+        return None
+
+    return response["output"]
+
 
 def main():
     
@@ -25,9 +35,10 @@ def main():
         # user_message = input("You: ").strip()
 
         # Speech input
-        user_message = get_user_input()
+        user_message = get_audio_input()
 
-        if user_message == None:
+        # If speech input fails
+        if user_message is None:
             continue
 
         # Exit condition
@@ -40,7 +51,16 @@ def main():
             print("Astro: Hey you didn't say anything that time\n")
             continue
 
-        response = chatbot.get_response(user_message)
+        # Giving image to gemini
+        image_bytes = None
+        
+        if "look" in user_message:
+            image_bytes = get_image_input()
+
+            if image_bytes is None:
+                continue
+
+        response = chatbot.get_response(user_message, image_bytes)
 
         if response["success"]:
             print("Astro:", response["output"], "\n")
